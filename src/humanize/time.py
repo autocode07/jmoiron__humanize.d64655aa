@@ -185,7 +185,7 @@ def naturalday(value, format="%b %d"):
     except (OverflowError, ValueError):
         # Date arguments out of range
         return value
-    delta = value - dt.date.today()
+    delta = dt.date.today() - value
     if delta.days == 0:
         return _("today")
     elif delta.days == 1:
