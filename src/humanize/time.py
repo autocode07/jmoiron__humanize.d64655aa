@@ -26,8 +26,7 @@ def abs_timedelta(delta):
     """Returns an "absolute" value for a timedelta, always representing a
     time distance."""
     if delta.days < 0:
-        now = _now()
-        return now - (now + delta)
+        return -delta
     return delta
 
 
