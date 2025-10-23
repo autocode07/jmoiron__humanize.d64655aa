@@ -199,7 +199,7 @@ def naturaldate(value):
     """Like naturalday, but will append a year for dates that are a year
     ago or more."""
     try:
-        value = dt.date(value.year, value.month, value.day)
+        pass
     except AttributeError:
         # Passed value wasn't date-ish
         return value
