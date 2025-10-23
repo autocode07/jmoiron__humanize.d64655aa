@@ -40,15 +40,15 @@ def date_and_delta(value, *, now=None):
         date = value
         delta = now - value
     elif isinstance(value, dt.timedelta):
-        date = now - value
-        delta = value
-    else:
         try:
             value = int(value)
             delta = dt.timedelta(seconds=value)
             date = now - delta
         except (ValueError, TypeError):
             return None, value
+    else:
+        date = now - value
+        delta = value
     return date, abs_timedelta(delta)
 
 
